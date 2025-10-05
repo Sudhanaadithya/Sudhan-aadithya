@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillHire - AI Recruitment Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>      
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">SkillHire</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="{{ url_for('student_login') }}">Student</a></li>
+      <li><a href="#recruiter">Recruiter</a></li>
+      <li><a href="#college">College</a></li>
+    </ul>
+  </header>
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="animated-text">Transforming Recruitment with AI</h1>
+      <p>Standardized resumes, skill validation, and automated shortlisting — all in one platform.</p>
+      <div class="buttons">
+        <a href="/student_login" class="btn">Student Login</a>
+        <a href="/recruiter" class="btn">Recruiter Login</a>
+        <a href="/college" class="btn">College Login</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🎓</div>
+      <h3>Student Dashboard</h3>
+      <p>Upload resumes, rate your skills, and take AI-proctored tests with video monitoring.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🏢</div>
+      <h3>Recruiter Dashboard</h3>
+      <p>Create custom resume formats, view candidate scores, and shortlist automatically.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🏫</div>
+      <h3>College Dashboard</h3>
+      <p>Track student progress, recruiter activity, and generate placement analytics reports.</p>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonial">
+    <h2>What Our Users Say</h2>
+    <div class="testimonial-box fade-up">
+      <p>"SkillHire streamlined our hiring process. AI shortlisting saves so much time!"</p>
+      <span>- Recruiter</span>
+    </div>
+    <div class="testimonial-box fade-up">
+      <p>"As a student, SkillHire gave me the perfect platform to showcase my skills."</p>
+      <span>- Student</span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-columns">
+      <div>
+        <h4>SkillHire</h4>
+        <p>AI-powered recruitment platform for students, recruiters, and colleges.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#student">Student</a></li>
+          <li><a href="#recruiter">Recruiter</a></li>
+          <li><a href="#college">College</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>Email: contact@skillhire.com</p>
+        <p>Phone: +91 1234567890</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 SkillHire | Built for Hackathon Demo</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const fadeEls = document.querySelectorAll(".fade-up");
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.2 });
+
+      fadeEls.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

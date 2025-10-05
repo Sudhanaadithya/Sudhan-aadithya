@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | SkillHire</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='student_register.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>🎓 Student Registration</h1>
+
+    <form method="POST" action="{{ url_for('student_register') }}">
+      <input type="text" name="fullname" placeholder="Full Name" required>
+      <input type="date" name="dob" required>
+      <input type="text" name="student_id" placeholder="Student ID / Roll Number" required>
+      <input type="text" name="college_name" placeholder="College Name" required>
+      <input type="text" name="program" placeholder="Program & Year (e.g. B.Tech 3rd Year)" required>
+      <input type="text" name="mobile" placeholder="Mobile Number" required>
+      <input type="email" name="college_email" placeholder="College Email ID" required>
+      <input type="email" name="personal_email" placeholder="Personal Email ID" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</body>
+</html>
